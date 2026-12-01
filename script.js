@@ -112,7 +112,7 @@ function makeLocalCard(work){
     const source=document.createElement("source");source.src=work.media;source.type="video/mp4";video.appendChild(source);media.appendChild(video);
   }else{
     media=document.createElement("a");media.className="work-image image-square";media.href="#work-detail";media.setAttribute("aria-label","查看作品："+work.title);
-    const img=document.createElement("img");img.src=work.media;img.alt=work.title;img.loading="lazy";img.decoding="async";media.appendChild(img);
+    if(work.watermark===true)media.classList.add("watermark-on");const img=document.createElement("img");img.src=work.media;img.alt=work.title;img.loading="lazy";img.decoding="async";media.appendChild(img);
   }
   const fig=document.createElement("span");fig.className="image-index mono";fig.textContent="FIG. NEW";media.appendChild(fig);
   card.appendChild(media);
