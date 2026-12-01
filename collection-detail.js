@@ -11,9 +11,10 @@
   };
   const asset = path => String(path || "").startsWith("http") ? path : base + String(path || "");
   const isVideo = path => /\.mp4($|\?)/i.test(String(path || ""));
-  const visual = (path, alt = "", watermark = false) => {
+  const applyWatermark = (target, work, catalog) => { const wm = catalog.find(item => item.id === work?.watermarkId); if (wm) { target.classList.add("watermark-image-on", "watermark-pos-" + (wm.position || "bottom-right")); target.style.setProperty("--watermark-src", 'url("' + asset(wm.path).replace(/"/g, "%22") + '")'); target.style.setProperty("--watermark-opacity", String(wm.opacity ?? .75)); target.style.setProperty("--watermark-size", (wm.size ?? 20) + "%"); } else if (work?.watermark === true) target.classList.add("watermark-on"); };
+  const visual = (path, alt = "", work = null, watermarks = []) => {
     const wrap = node("div", "collection-media");
-    if (watermark && !isVideo(path)) wrap.classList.add("watermark-on");
+    if (work && !isVideo(path)) applyWatermark(wrap, work, watermarks);
     if (isVideo(path)) {
       const video = node("video");
       video.src = asset(path);
@@ -112,6 +113,7 @@
         return;
       }
       const allWorks = data.works || [];
+      const watermarks = data.watermarks || [];
       const selected = (collection.workIds || []).map(id => allWorks.find(work => work.id === id)).filter(Boolean);
       const featured = selected.find(work => work.id === collection.featuredWorkId);
       const description = collection.description || "611 主題作品集";
@@ -163,7 +165,7 @@
       if (cover) {
         const hero = node("section", "collection-cover-section");
         const coverWork = featured || (!collection.cover ? selected[0] : null);
-        hero.append(node("p", "work-detail-kicker", "PROJECT KEY VISUAL"), visual(cover, collection.title, coverWork?.media === cover && coverWork?.watermark === true));
+        hero.append(node("p", "work-detail-kicker", "PROJECT KEY VISUAL"), visual(cover, collection.title, coverWork?.media === cover ? coverWork : null, watermarks));
         root.append(hero);
       }
 
@@ -191,7 +193,7 @@
       const grid = node("div", "collection-work-grid");
       selected.forEach((work, index) => {
         const article = node("article", "collection-work-card");
-        article.append(visual(work.media, work.title, work.watermark === true));
+        article.append(visual(work.media, work.title, work, watermarks));
         const info = node("div", "collection-work-info");
         const cardLayout = work.cardLayout || {};
         const desktopTitleSize = cardLayout.desktop?.titleSize === "global" ? "var(--font-work-title,16px)" : Math.max(8, Math.min(48, Number(cardLayout.desktop?.titleSize) || 16)) + "px";
