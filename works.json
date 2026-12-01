@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T23:12:28.690Z",
+  "updatedAt": "2026-12-01T23:14:54.423Z",
   "works": [
     {
       "id": "work-63df9826-c74e-4646-a926-071307fb431b",
@@ -100,8 +100,8 @@
       "media": "images/1795175408094-1000071458_054d1117fa8de3b70537b0c349404d36-2026_10_17-上午12_.jpg",
       "description": "和網友的圖換圖",
       "hidden": false,
-      "watermark": true,
-      "watermarkId": "",
+      "watermark": false,
+      "watermarkId": "watermark-2f2d492c-cb41-45d3-94dc-f62aac233d84",
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -144,7 +144,7 @@
       "description": "和網友的圖換圖",
       "hidden": false,
       "watermark": false,
-      "watermarkId": "",
+      "watermarkId": "watermark-2f2d492c-cb41-45d3-94dc-f62aac233d84",
       "detailPage": {
         "enabled": false,
         "slug": "",
