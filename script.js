@@ -98,6 +98,8 @@ function applyCardLayout(card,work){
     card.setAttribute("data-card-meta-"+mode,v.meta==="overlay"?"overlay":"below");
   }
 }
+let publishedWatermarks=[];
+function applyPublishedWatermark(target,work,catalog=publishedWatermarks){const wm=(catalog||[]).find(item=>item.id===work.watermarkId);if(wm&&work.mediaKind!=="video"){const src=wm.path.startsWith("http")?wm.path:new URL(encodeURI(wm.path),document.baseURI).href;target.classList.add("watermark-image-on","watermark-pos-"+(wm.position||"bottom-right"));target.style.setProperty("--watermark-src",'url("'+src.replace(/"/g,"%22")+'")');target.style.setProperty("--watermark-opacity",String(wm.opacity??.75));target.style.setProperty("--watermark-size",(wm.size??20)+"%")}else if(work.watermark===true&&work.mediaKind!=="video")target.classList.add("watermark-on")}
 function makeLocalCard(work){
   const card=document.createElement("article");
   card.className="work-card work-offset";
@@ -112,7 +114,7 @@ function makeLocalCard(work){
     const source=document.createElement("source");source.src=work.media;source.type="video/mp4";video.appendChild(source);media.appendChild(video);
   }else{
     media=document.createElement("a");media.className="work-image image-square";media.href="#work-detail";media.setAttribute("aria-label","查看作品："+work.title);
-    if(work.watermark===true)media.classList.add("watermark-on");const img=document.createElement("img");img.src=work.media;img.alt=work.title;img.loading="lazy";img.decoding="async";media.appendChild(img);
+    applyPublishedWatermark(media,work);const img=document.createElement("img");img.src=work.media;img.alt=work.title;img.loading="lazy";img.decoding="async";media.appendChild(img);
   }
   const fig=document.createElement("span");fig.className="image-index mono";fig.textContent="FIG. NEW";media.appendChild(fig);
   card.appendChild(media);
@@ -271,6 +273,7 @@ if(grid){
     .then(response=>{if(!response.ok)throw new Error("作品資料讀取失敗");return response.json();})
     .then(data=>{
       if(!Array.isArray(data.works))return;
+      publishedWatermarks=Array.isArray(data.watermarks)?data.watermarks:[];
       grid.replaceChildren();
       data.works.filter(work=>work.hidden!==true).forEach((work,index)=>{const card=makeLocalCard(work);if(index===0){const firstImage=card.querySelector(".work-image img");if(firstImage){firstImage.loading="eager";firstImage.fetchPriority="high";}}grid.appendChild(card);});
       saveOrder();
