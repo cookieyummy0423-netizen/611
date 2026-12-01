@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T08:58:40.584Z",
+  "updatedAt": "2026-12-01T23:12:10.529Z",
   "works": [
     {
       "id": "work-63df9826-c74e-4646-a926-071307fb431b",
@@ -13,6 +13,7 @@
       "description": "插畫作品",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -57,6 +58,7 @@
       "description": "插畫作品",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -99,6 +101,7 @@
       "description": "和網友的圖換圖",
       "hidden": false,
       "watermark": true,
+      "watermarkId": "",
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -141,6 +144,7 @@
       "description": "和網友的圖換圖",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -183,6 +187,7 @@
       "description": "ONE PIECE裡的帥哥",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -225,6 +230,7 @@
       "description": "挑戰黑皮帥哥",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -267,6 +273,7 @@
       "description": "帥哥速塗",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -309,6 +316,7 @@
       "description": "排球少年",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -351,6 +359,7 @@
       "description": "和網友的圖換圖",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -393,6 +402,7 @@
       "description": "同學的生日賀圖",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -435,6 +445,7 @@
       "description": "給同學的生日賀圖",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -477,6 +488,7 @@
       "description": "給同學的生日賀圖",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -519,6 +531,7 @@
       "description": "羅最帥了",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -561,6 +574,7 @@
       "description": "和網友的圖換圖",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -603,6 +617,7 @@
       "description": "和網友的圖換圖",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -645,6 +660,7 @@
       "description": "和網友的圖換圖",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -687,6 +703,7 @@
       "description": "角色設計作品：王者。",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": true,
         "slug": "",
@@ -729,6 +746,7 @@
       "description": "角色設計作品：戰士。",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": true,
         "slug": "",
@@ -771,6 +789,7 @@
       "description": "角色設計作品：怪物。",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": true,
         "slug": "",
@@ -813,6 +832,7 @@
       "description": "角色設計作品：機器人。",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": true,
         "slug": "",
@@ -855,6 +875,7 @@
       "description": "角色設計作品：獸人。",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": true,
         "slug": "",
@@ -897,6 +918,7 @@
       "description": "角色設計作品：BOSS。",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": true,
         "slug": "",
@@ -939,6 +961,7 @@
       "description": "角色設計作品：群像。",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -981,6 +1004,7 @@
       "description": "故事開端與情境建立。",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": true,
         "slug": "",
@@ -1023,6 +1047,7 @@
       "description": "延續情節並推進故事。",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": true,
         "slug": "",
@@ -1065,6 +1090,7 @@
       "description": "情節轉折與視覺變化。",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": true,
         "slug": "",
@@ -1107,6 +1133,7 @@
       "description": "收束故事並完成段落。",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": true,
         "slug": "",
@@ -1149,6 +1176,7 @@
       "description": "GIF 動態影像。",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -1191,6 +1219,7 @@
       "description": "GIF 動態影像。",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -1233,6 +1262,7 @@
       "description": "GIF 動態影像。",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -1275,6 +1305,7 @@
       "description": "GIF 動態影像。",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -1317,6 +1348,7 @@
       "description": "GIF 動態影像。",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -1359,6 +1391,7 @@
       "description": "GIF 動態影像。",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -1401,6 +1434,7 @@
       "description": "動態影像作品",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -1443,6 +1477,7 @@
       "description": "動態影像作品",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -1485,6 +1520,7 @@
       "description": "文字PV練習",
       "hidden": false,
       "watermark": false,
+      "watermarkId": "",
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -1562,6 +1598,72 @@
         "work-73-63-65-6e-65-2d-8d77-627f-8f49-5408-30fb-5408"
       ],
       "sortOrder": 1
+    }
+  ],
+  "watermarks": [
+    {
+      "id": "watermark-2f2d492c-cb41-45d3-94dc-f62aac233d84",
+      "name": "1920*1080",
+      "path": "images/watermarks/1796166559754-48_20261202070558.png",
+      "opacity": 0.8,
+      "size": 20,
+      "position": "bottom-right"
+    },
+    {
+      "id": "watermark-5f45559f-f3a4-480e-ae41-9f7519e26bb3",
+      "name": "1*1滿版白",
+      "path": "images/watermarks/1796166628869-2_20261202070154.png",
+      "opacity": 0.8,
+      "size": 20,
+      "position": "bottom-right"
+    },
+    {
+      "id": "watermark-281e4375-2d19-45e1-8a31-f6f8f110c9be",
+      "name": "1*1滿版發光",
+      "path": "images/watermarks/1796166646121-2_20261202070200.png",
+      "opacity": 0.8,
+      "size": 20,
+      "position": "bottom-right"
+    },
+    {
+      "id": "watermark-94b2b378-c1a8-4620-84c1-092c10e9f091",
+      "name": "塗鴉水印",
+      "path": "images/watermarks/1796166663146-3_20261202070313.png",
+      "opacity": 0.8,
+      "size": 20,
+      "position": "bottom-right"
+    },
+    {
+      "id": "watermark-b483c642-82e0-4a32-a86d-539092b5e3e2",
+      "name": "亞文化1",
+      "path": "images/watermarks/1796166679300-3_20261202070324.png",
+      "opacity": 0.8,
+      "size": 20,
+      "position": "bottom-right"
+    },
+    {
+      "id": "watermark-6b4dab5c-168d-47ac-8335-d832c134d416",
+      "name": "亞文化2",
+      "path": "images/watermarks/1796166698529-3_20261202070337.png",
+      "opacity": 0.8,
+      "size": 20,
+      "position": "bottom-right"
+    },
+    {
+      "id": "watermark-3fc9f059-666d-469a-957b-8dff439efb7f",
+      "name": "餅乾",
+      "path": "images/watermarks/1796166712427-3_20261202070332.png",
+      "opacity": 0.8,
+      "size": 20,
+      "position": "bottom-right"
+    },
+    {
+      "id": "watermark-77ae636f-ad62-42b4-8589-665c85d20e83",
+      "name": "大便",
+      "path": "images/watermarks/1796166722914-3_20261202070718.png",
+      "opacity": 0.8,
+      "size": 20,
+      "position": "bottom-right"
     }
   ]
 }
