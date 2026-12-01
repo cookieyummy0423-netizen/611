@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-27T23:42:06.062Z",
+  "updatedAt": "2026-12-01T08:58:40.584Z",
   "works": [
     {
       "id": "work-63df9826-c74e-4646-a926-071307fb431b",
@@ -12,6 +12,7 @@
       "media": "images/1795174852306-1000077237_4f687739b96e3964d49a89f697d937b6-2026_10_17-上午12_.jpg",
       "description": "插畫作品",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -55,6 +56,7 @@
       "media": "images/插圖 20261010~2.jpg",
       "description": "插畫作品",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -96,6 +98,7 @@
       "media": "images/1795175408094-1000071458_054d1117fa8de3b70537b0c349404d36-2026_10_17-上午12_.jpg",
       "description": "和網友的圖換圖",
       "hidden": false,
+      "watermark": true,
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -137,6 +140,7 @@
       "media": "images/插圖 20260801~2.jpg",
       "description": "和網友的圖換圖",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -178,6 +182,7 @@
       "media": "images/插圖226~2.jpg",
       "description": "ONE PIECE裡的帥哥",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -219,6 +224,7 @@
       "media": "images/插圖239~2.jpg",
       "description": "挑戰黑皮帥哥",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -260,6 +266,7 @@
       "media": "images/插圖231.png",
       "description": "帥哥速塗",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -301,6 +308,7 @@
       "media": "images/插圖238.png",
       "description": "排球少年",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -342,6 +350,7 @@
       "media": "插圖187.png",
       "description": "和網友的圖換圖",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -383,6 +392,7 @@
       "media": "images/插圖197.png",
       "description": "同學的生日賀圖",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -424,6 +434,7 @@
       "media": "images/插圖196.png",
       "description": "給同學的生日賀圖",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -465,6 +476,7 @@
       "media": "images/插圖191.png",
       "description": "給同學的生日賀圖",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -506,6 +518,7 @@
       "media": "images/插圖109.png",
       "description": "羅最帥了",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -547,6 +560,7 @@
       "media": "images/插圖113.png",
       "description": "和網友的圖換圖",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -588,6 +602,7 @@
       "media": "images/插圖106.png",
       "description": "和網友的圖換圖",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -629,6 +644,7 @@
       "media": "images/插圖104.png",
       "description": "和網友的圖換圖",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -670,6 +686,7 @@
       "media": "images/王者.png",
       "description": "角色設計作品：王者。",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": true,
         "slug": "",
@@ -711,6 +728,7 @@
       "media": "images/戰士.png",
       "description": "角色設計作品：戰士。",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": true,
         "slug": "",
@@ -752,6 +770,7 @@
       "media": "images/怪物.png",
       "description": "角色設計作品：怪物。",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": true,
         "slug": "",
@@ -793,6 +812,7 @@
       "media": "images/機器人.png",
       "description": "角色設計作品：機器人。",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": true,
         "slug": "",
@@ -834,6 +854,7 @@
       "media": "images/獸人.png",
       "description": "角色設計作品：獸人。",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": true,
         "slug": "",
@@ -875,6 +896,7 @@
       "media": "images/BOSS.png",
       "description": "角色設計作品：BOSS。",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": true,
         "slug": "",
@@ -916,6 +938,7 @@
       "media": "images/群像.png",
       "description": "角色設計作品：群像。",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -957,6 +980,7 @@
       "media": "images/起.png",
       "description": "故事開端與情境建立。",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": true,
         "slug": "",
@@ -998,6 +1022,7 @@
       "media": "承.png",
       "description": "延續情節並推進故事。",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": true,
         "slug": "",
@@ -1039,6 +1064,7 @@
       "media": "images/轉.png",
       "description": "情節轉折與視覺變化。",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": true,
         "slug": "",
@@ -1080,6 +1106,7 @@
       "media": "images/合.png",
       "description": "收束故事並完成段落。",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": true,
         "slug": "",
@@ -1121,6 +1148,7 @@
       "media": "我愛跳舞.gif",
       "description": "GIF 動態影像。",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -1162,6 +1190,7 @@
       "media": "hot%20dog.gif",
       "description": "GIF 動態影像。",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -1203,6 +1232,7 @@
       "media": "阿秋霸.gif",
       "description": "GIF 動態影像。",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -1244,6 +1274,7 @@
       "media": "小精靈.gif",
       "description": "GIF 動態影像。",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -1285,6 +1316,7 @@
       "media": "流水線.gif",
       "description": "GIF 動態影像。",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -1326,6 +1358,7 @@
       "media": "滴滴答.gif",
       "description": "GIF 動態影像。",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -1367,6 +1400,7 @@
       "media": "images/lv_0_20260423123754.mp4",
       "description": "動態影像作品",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -1408,6 +1442,7 @@
       "media": "images/插圖243.mp4",
       "description": "動態影像作品",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -1449,6 +1484,7 @@
       "media": "人形の夜.mp4",
       "description": "文字PV練習",
       "hidden": false,
+      "watermark": false,
       "detailPage": {
         "enabled": false,
         "slug": "",
