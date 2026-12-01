@@ -450,3 +450,7 @@ html.ambient-light-off .work-card::before,html.ambient-light-off .collection-wor
 .about-photo{overflow:visible}
 html.ambient-light-off .service-image-trigger::before,html.ambient-light-off .about-photo::before,html.ambient-light-off .work-detail-hero::before,html.ambient-light-off .work-detail-gallery figure::before,html.ambient-light-off .about-custom-block:has(>img)::before{display:none}
 @media(prefers-reduced-motion:reduce){.service-image-trigger::before,.about-photo::before,.work-detail-hero::before,.work-detail-gallery figure::before,.about-custom-block:has(>img)::before{transition:none}}
+
+/* Optional per-work portfolio watermark. Original media files remain untouched. */
+.watermark-on{position:relative;isolation:isolate}
+.watermark-on::after{content:"© 611";position:absolute;right:12px;bottom:12px;z-index:8;pointer-events:none;padding:6px 9px;border:1px solid rgba(255,255,255,.38);background:rgba(0,0,0,.42);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);color:rgba(255,255,255,.9);font:10px/1.2 "DM Mono",monospace;letter-spacing:.13em;text-shadow:0 1px 4px rgba(0,0,0,.65)}
