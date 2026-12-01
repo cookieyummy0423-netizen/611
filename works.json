@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T23:34:28.731Z",
+  "updatedAt": "2026-12-01T23:35:45.152Z",
   "works": [
     {
       "id": "work-63df9826-c74e-4646-a926-071307fb431b",
@@ -1605,7 +1605,7 @@
       "id": "watermark-2f2d492c-cb41-45d3-94dc-f62aac233d84",
       "name": "1920*1080滿版",
       "path": "images/watermarks/1796166559754-48_20261202070558.png",
-      "opacity": 0.8,
+      "opacity": 1,
       "size": 20,
       "position": "bottom-right"
     },
@@ -1613,7 +1613,7 @@
       "id": "watermark-5f45559f-f3a4-480e-ae41-9f7519e26bb3",
       "name": "1*1滿版白",
       "path": "images/watermarks/1796166628869-2_20261202070154.png",
-      "opacity": 0.8,
+      "opacity": 1,
       "size": 20,
       "position": "bottom-right"
     },
@@ -1621,7 +1621,7 @@
       "id": "watermark-281e4375-2d19-45e1-8a31-f6f8f110c9be",
       "name": "1*1滿版發光",
       "path": "images/watermarks/1796166646121-2_20261202070200.png",
-      "opacity": 0.8,
+      "opacity": 1,
       "size": 20,
       "position": "bottom-right"
     },
