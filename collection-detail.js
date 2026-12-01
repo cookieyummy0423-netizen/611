@@ -11,8 +11,9 @@
   };
   const asset = path => String(path || "").startsWith("http") ? path : base + String(path || "");
   const isVideo = path => /\.mp4($|\?)/i.test(String(path || ""));
-  const visual = (path, alt = "") => {
+  const visual = (path, alt = "", watermark = false) => {
     const wrap = node("div", "collection-media");
+    if (watermark && !isVideo(path)) wrap.classList.add("watermark-on");
     if (isVideo(path)) {
       const video = node("video");
       video.src = asset(path);
@@ -161,7 +162,8 @@
 
       if (cover) {
         const hero = node("section", "collection-cover-section");
-        hero.append(node("p", "work-detail-kicker", "PROJECT KEY VISUAL"), visual(cover, collection.title));
+        const coverWork = featured || (!collection.cover ? selected[0] : null);
+        hero.append(node("p", "work-detail-kicker", "PROJECT KEY VISUAL"), visual(cover, collection.title, coverWork?.media === cover && coverWork?.watermark === true));
         root.append(hero);
       }
 
@@ -189,7 +191,7 @@
       const grid = node("div", "collection-work-grid");
       selected.forEach((work, index) => {
         const article = node("article", "collection-work-card");
-        article.append(visual(work.media, work.title));
+        article.append(visual(work.media, work.title, work.watermark === true));
         const info = node("div", "collection-work-info");
         const cardLayout = work.cardLayout || {};
         const desktopTitleSize = cardLayout.desktop?.titleSize === "global" ? "var(--font-work-title,16px)" : Math.max(8, Math.min(48, Number(cardLayout.desktop?.titleSize) || 16)) + "px";
