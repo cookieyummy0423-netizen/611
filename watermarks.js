@@ -1,15 +1,18 @@
 /* 611 per-asset watermark overlays. Original image files are never modified. */
-(()=> {
+(()=>{
   "use strict";
   const normalizePath=value=>{
     try{
       const url=new URL(value,document.baseURI);
-      return decodeURIComponent(url.pathname).replace(/^\\/+/, "");
-    }catch{return String(value||"").split("?")[0].replace(/^\\/+/, "")}
+      return decodeURIComponent(url.pathname).split("/").filter(Boolean).join("/");
+    }catch{
+      return String(value||"").split("?")[0].split("/").filter(Boolean).join("/");
+    }
   };
-  let assetMap={},catalog=[];
+  let assetMap={};
   const watermarks=new Map();
-  let resizeObserver=null;\n  const applied=new WeakMap();
+  let resizeObserver=null;
+  const applied=new WeakMap();
   function findWatermark(img){
     const path=normalizePath(img.currentSrc||img.src||img.getAttribute("src")||"");
     const id=assetMap[path];
@@ -19,6 +22,7 @@
   }
   function apply(img){
     if(!(img instanceof HTMLImageElement)||!img.isConnected)return;
+    if(applied.has(img)){applied.get(img)();return}
     if(img.closest(".watermark-image-on,.watermark-on"))return;
     const wm=findWatermark(img);
     if(!wm)return;
@@ -26,15 +30,13 @@
     if(!parent)return;
     let overlay=parent.querySelector(':scope > .site-watermark-overlay[data-for-image="true"]');
     if(!overlay){
-      const position=getComputedStyle(parent).position;
-      if(position==="static")parent.style.position="relative";
+      if(getComputedStyle(parent).position==="static")parent.style.position="relative";
       overlay=document.createElement("span");
       overlay.className="site-watermark-overlay";
       overlay.dataset.forImage="true";
       parent.append(overlay);
     }
-    const place=wm.position||"bottom-right";
-    overlay.className="site-watermark-overlay site-watermark-"+place;
+    overlay.className="site-watermark-overlay site-watermark-"+(wm.position||"bottom-right");
     const update=()=>{
       if(!img.isConnected||!overlay.isConnected)return;
       const imageRect=img.getBoundingClientRect(),parentRect=parent.getBoundingClientRect();
@@ -57,7 +59,8 @@
       }
     };
     update();
-    img.addEventListener("load",update,{once:true});
+    applied.set(img,update);
+    img.addEventListener("load",update);
     if(resizeObserver)resizeObserver.observe(img);
     window.addEventListener("resize",update,{passive:true});
   }
@@ -70,8 +73,7 @@
     return response.json();
   }).then(data=>{
     assetMap=data.assetWatermarks||{};
-    catalog=Array.isArray(data.watermarks)?data.watermarks:[];
-    catalog.forEach(item=>watermarks.set(item.id,item));
+    (Array.isArray(data.watermarks)?data.watermarks:[]).forEach(item=>watermarks.set(item.id,item));
     if("ResizeObserver" in window)resizeObserver=new ResizeObserver(()=>scan());
     scan();
     const observer=new MutationObserver(records=>{
