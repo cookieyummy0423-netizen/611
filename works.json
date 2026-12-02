@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T23:35:45.152Z",
+  "updatedAt": "2026-12-02T00:53:47.331Z",
   "works": [
     {
       "id": "work-63df9826-c74e-4646-a926-071307fb431b",
@@ -1606,7 +1606,7 @@
       "name": "1920*1080滿版",
       "path": "images/watermarks/1796166559754-48_20261202070558.png",
       "opacity": 1,
-      "size": 20,
+      "size": 40,
       "position": "bottom-right"
     },
     {
@@ -1614,7 +1614,7 @@
       "name": "1*1滿版白",
       "path": "images/watermarks/1796166628869-2_20261202070154.png",
       "opacity": 1,
-      "size": 20,
+      "size": 40,
       "position": "bottom-right"
     },
     {
@@ -1622,7 +1622,7 @@
       "name": "1*1滿版發光",
       "path": "images/watermarks/1796166646121-2_20261202070200.png",
       "opacity": 1,
-      "size": 20,
+      "size": 40,
       "position": "bottom-right"
     },
     {
@@ -1630,7 +1630,7 @@
       "name": "塗鴉水印",
       "path": "images/watermarks/1796166663146-3_20261202070313.png",
       "opacity": 0.8,
-      "size": 20,
+      "size": 40,
       "position": "bottom-right"
     },
     {
@@ -1638,7 +1638,7 @@
       "name": "亞文化1",
       "path": "images/watermarks/1796166679300-3_20261202070324.png",
       "opacity": 0.8,
-      "size": 20,
+      "size": 40,
       "position": "bottom-right"
     },
     {
@@ -1646,7 +1646,7 @@
       "name": "亞文化2",
       "path": "images/watermarks/1796166698529-3_20261202070337.png",
       "opacity": 0.8,
-      "size": 20,
+      "size": 40,
       "position": "bottom-right"
     },
     {
@@ -1654,7 +1654,7 @@
       "name": "餅乾",
       "path": "images/watermarks/1796166712427-3_20261202070332.png",
       "opacity": 0.8,
-      "size": 20,
+      "size": 40,
       "position": "bottom-right"
     },
     {
@@ -1662,7 +1662,7 @@
       "name": "大便",
       "path": "images/watermarks/1796166722914-3_20261202070718.png",
       "opacity": 0.8,
-      "size": 20,
+      "size": 40,
       "position": "bottom-right"
     }
   ]
