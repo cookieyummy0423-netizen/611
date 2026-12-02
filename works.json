@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T01:17:56.083Z",
+  "updatedAt": "2026-12-02T06:48:25.360Z",
   "works": [
     {
       "id": "work-63df9826-c74e-4646-a926-071307fb431b",
@@ -574,7 +574,7 @@
       "description": "和網友的圖換圖",
       "hidden": false,
       "watermark": false,
-      "watermarkId": "",
+      "watermarkId": "watermark-5f45559f-f3a4-480e-ae41-9f7519e26bb3",
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -617,7 +617,7 @@
       "description": "和網友的圖換圖",
       "hidden": false,
       "watermark": false,
-      "watermarkId": "",
+      "watermarkId": "watermark-281e4375-2d19-45e1-8a31-f6f8f110c9be",
       "detailPage": {
         "enabled": false,
         "slug": "",
