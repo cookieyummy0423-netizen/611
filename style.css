@@ -463,3 +463,13 @@ html.ambient-light-off .service-image-trigger::before,html.ambient-light-off .ab
 .watermark-image-on.watermark-pos-top-right::after{top:2%;bottom:auto}
 .watermark-image-on.watermark-pos-top-left::after{top:2%;bottom:auto;right:auto;left:2%}
 .watermark-image-on.watermark-pos-center::after{top:50%;left:50%;right:auto;bottom:auto;transform:translate(-50%,-50%)}
+
+
+/* Per-asset watermark overlay for images outside the work catalogue. */
+.site-watermark-overlay{position:absolute;z-index:12;display:block;pointer-events:none;background-repeat:no-repeat;background-position:center;background-size:contain;opacity:var(--watermark-opacity,.8)}
+.site-watermark-overlay.site-watermark-bottom-right{background-position:right bottom}
+.site-watermark-overlay.site-watermark-bottom-left{background-position:left bottom}
+.site-watermark-overlay.site-watermark-top-right{background-position:right top}
+.site-watermark-overlay.site-watermark-top-left{background-position:left top}
+.site-watermark-overlay.site-watermark-center{background-position:center}
+.site-watermark-overlay.site-watermark-legacy{width:auto!important;height:auto!important;right:8px;bottom:8px;left:auto!important;top:auto!important;padding:5px 8px;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.35);color:#fff;font:10px/1.2 system-ui,sans-serif;letter-spacing:.1em}
