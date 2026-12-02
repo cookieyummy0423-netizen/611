@@ -9,7 +9,7 @@
   };
   let assetMap={},catalog=[];
   const watermarks=new Map();
-  let resizeObserver=null;
+  let resizeObserver=null;\n  const applied=new WeakMap();
   function findWatermark(img){
     const path=normalizePath(img.currentSrc||img.src||img.getAttribute("src")||"");
     const id=assetMap[path];
