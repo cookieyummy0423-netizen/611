@@ -12,7 +12,8 @@
   let assetMap={};
   const watermarks=new Map();
   let resizeObserver=null;
-  const applied=new WeakMap();\n  const updateAll=new Set();
+  const applied=new WeakMap();
+  const updateAll=new Set();
   function findWatermark(img){
     const path=normalizePath(img.currentSrc||img.src||img.getAttribute("src")||"");
     const id=assetMap[path];
@@ -60,14 +61,15 @@
     };
     update();
     applied.set(img,update);
+    updateAll.add(update);
     img.addEventListener("load",update);
     if(resizeObserver)resizeObserver.observe(img);
-    window.addEventListener("resize",update,{passive:true});
   }
-  window.addEventListener("resize",()=>updateAll.forEach(update=>update()),{passive:true});\n  function scan(root=document){
+  function scan(root=document){
     if(root instanceof HTMLImageElement)apply(root);
     root.querySelectorAll?.("img").forEach(apply);
   }
+  window.addEventListener("resize",()=>updateAll.forEach(update=>update()),{passive:true});
   fetch("works.json",{cache:"no-cache"}).then(response=>{
     if(!response.ok)throw new Error("watermark data unavailable");
     return response.json();
