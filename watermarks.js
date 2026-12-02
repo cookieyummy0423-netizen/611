@@ -12,7 +12,7 @@
   let assetMap={};
   const watermarks=new Map();
   let resizeObserver=null;
-  const applied=new WeakMap();
+  const applied=new WeakMap();\n  const updateAll=new Set();
   function findWatermark(img){
     const path=normalizePath(img.currentSrc||img.src||img.getAttribute("src")||"");
     const id=assetMap[path];
@@ -64,7 +64,7 @@
     if(resizeObserver)resizeObserver.observe(img);
     window.addEventListener("resize",update,{passive:true});
   }
-  function scan(root=document){
+  window.addEventListener("resize",()=>updateAll.forEach(update=>update()),{passive:true});\n  function scan(root=document){
     if(root instanceof HTMLImageElement)apply(root);
     root.querySelectorAll?.("img").forEach(apply);
   }
