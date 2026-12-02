@@ -105,7 +105,7 @@ function makeLocalCard(work){
   card.className="work-card work-offset";
   card.dataset.category=work.category;
   card.dataset.detail=work.description||"";
-  card.dataset.workId=work.id;
+  card.dataset.workId=work.id;card.__workData=work;
   const isVideo=work.mediaKind==="video";
   let media;
   if(isVideo){
@@ -246,7 +246,7 @@ function openWorkModal(card){
   const description=card.querySelector(".work-meta div>span");
   const number=card.querySelector(".work-number");
   lastFocusedElement=document.activeElement;
-  modalImage.src=image.getAttribute("src");modalImage.alt=image.alt||title?.textContent.trim()||"";
+  modalImage.src=image.getAttribute("src");modalImage.alt=image.alt||title?.textContent.trim()||"";const modalMedia=modalImage.parentElement;modalMedia.classList.remove("watermark-on","watermark-image-on","watermark-pos-bottom-right","watermark-pos-bottom-left","watermark-pos-top-right","watermark-pos-top-left","watermark-pos-center");modalMedia.style.removeProperty("--watermark-src");modalMedia.style.removeProperty("--watermark-opacity");modalMedia.style.removeProperty("--watermark-size");applyPublishedWatermark(modalMedia,card.__workData||{});
   modalTitle.textContent=title?.textContent.trim()||"作品";
   modalCategory.textContent=category?.textContent.trim()||"WORK / DETAILS";
   modalDescription.textContent=description?.textContent.trim()||"";
