@@ -466,8 +466,8 @@ html.ambient-light-off .service-image-trigger::before,html.ambient-light-off .ab
 
 
 /* Per-asset watermark overlay for images outside the work catalogue. */
-.site-watermark-overlay{position:absolute;z-index:12;display:block;pointer-events:none;background-repeat:no-repeat;background-position:center;background-size:contain;opacity:var(--watermark-opacity,.8)}
-.site-watermark-overlay::before{content:"";position:absolute;width:var(--watermark-size,20%);height:var(--watermark-size,20%);background-image:inherit;background-repeat:no-repeat;background-position:center;background-size:contain}
+.site-watermark-overlay{position:absolute;z-index:12;display:block;pointer-events:none;opacity:var(--watermark-opacity,.8)}
+.site-watermark-overlay::before{content:"";position:absolute;width:var(--watermark-size,20%);height:var(--watermark-size,20%);background-image:var(--site-watermark-image);background-repeat:no-repeat;background-position:center;background-size:contain}
 .site-watermark-bottom-right::before{right:2%;bottom:2%}
 .site-watermark-bottom-left::before{left:2%;bottom:2%}
 .site-watermark-top-right::before{right:2%;top:2%}
