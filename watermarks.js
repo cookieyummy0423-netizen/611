@@ -49,13 +49,13 @@
       overlay.style.setProperty("--watermark-opacity",String(wm.opacity??.8));
       if(wm.id==="legacy"){
         overlay.textContent="© 611";
-        overlay.style.backgroundImage="none";
+        overlay.style.removeProperty("--site-watermark-image");
         overlay.classList.add("site-watermark-legacy");
       }else{
         overlay.textContent="";
         overlay.classList.remove("site-watermark-legacy");
         const src=wm.path.startsWith("http")?wm.path:new URL(encodeURI(wm.path),document.baseURI).href;
-        overlay.style.backgroundImage='url("'+src.replace(/"/g,"%22")+'")';
+        overlay.style.setProperty("--site-watermark-image",'url("'+src.replace(/"/g,"%22")+'")');
       }
     };
     update();
