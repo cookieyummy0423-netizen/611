@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T06:48:25.360Z",
+  "updatedAt": "2026-12-03T16:16:11.789Z",
   "works": [
     {
       "id": "work-63df9826-c74e-4646-a926-071307fb431b",
@@ -1666,5 +1666,14 @@
       "position": "bottom-right"
     }
   ],
-  "assetWatermarks": {}
+  "assetWatermarks": {
+    "images/插圖 20260801~2.jpg": "watermark-2f2d492c-cb41-45d3-94dc-f62aac233d84",
+    "images/1795175408094-1000071458_054d1117fa8de3b70537b0c349404d36-2026_10_17-上午12_.jpg": "watermark-2f2d492c-cb41-45d3-94dc-f62aac233d84",
+    "images/1795798709194-48_20261010054118.png": "watermark-2f2d492c-cb41-45d3-94dc-f62aac233d84",
+    "images/1795798471049-48_20261028191421.png": "legacy",
+    "images/1795798344880-20261108.png": "legacy",
+    "images/1795799092022-245-2.png": "legacy",
+    "images/1795798894422-145.png": "watermark-6b4dab5c-168d-47ac-8335-d832c134d416",
+    "images/插圖230.png": "legacy"
+  }
 }
