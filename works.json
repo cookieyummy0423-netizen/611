@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T16:16:16.337Z",
+  "updatedAt": "2026-12-03T16:19:02.665Z",
   "works": [
     {
       "id": "work-63df9826-c74e-4646-a926-071307fb431b",
@@ -359,7 +359,7 @@
       "description": "和網友的圖換圖",
       "hidden": false,
       "watermark": false,
-      "watermarkId": "",
+      "watermarkId": "watermark-2f2d492c-cb41-45d3-94dc-f62aac233d84",
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -402,7 +402,7 @@
       "description": "同學的生日賀圖",
       "hidden": false,
       "watermark": false,
-      "watermarkId": "",
+      "watermarkId": "watermark-2f2d492c-cb41-45d3-94dc-f62aac233d84",
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -445,7 +445,7 @@
       "description": "給同學的生日賀圖",
       "hidden": false,
       "watermark": false,
-      "watermarkId": "",
+      "watermarkId": "watermark-2f2d492c-cb41-45d3-94dc-f62aac233d84",
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -488,7 +488,7 @@
       "description": "給同學的生日賀圖",
       "hidden": false,
       "watermark": false,
-      "watermarkId": "",
+      "watermarkId": "watermark-2f2d492c-cb41-45d3-94dc-f62aac233d84",
       "detailPage": {
         "enabled": false,
         "slug": "",
@@ -660,7 +660,7 @@
       "description": "和網友的圖換圖",
       "hidden": false,
       "watermark": false,
-      "watermarkId": "",
+      "watermarkId": "watermark-281e4375-2d19-45e1-8a31-f6f8f110c9be",
       "detailPage": {
         "enabled": false,
         "slug": "",
