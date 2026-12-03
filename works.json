@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T16:19:02.665Z",
+  "updatedAt": "2026-12-03T16:19:46.845Z",
   "works": [
     {
       "id": "work-63df9826-c74e-4646-a926-071307fb431b",
@@ -12,7 +12,7 @@
       "media": "images/1795174852306-1000077237_4f687739b96e3964d49a89f697d937b6-2026_10_17-上午12_.jpg",
       "description": "插畫作品",
       "hidden": false,
-      "watermark": false,
+      "watermark": true,
       "watermarkId": "",
       "detailPage": {
         "enabled": false,
@@ -57,7 +57,7 @@
       "media": "images/插圖 20261010~2.jpg",
       "description": "插畫作品",
       "hidden": false,
-      "watermark": false,
+      "watermark": true,
       "watermarkId": "",
       "detailPage": {
         "enabled": false,
