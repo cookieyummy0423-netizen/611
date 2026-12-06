@@ -539,3 +539,16 @@ html.ambient-light-off .service-image-trigger::before,html.ambient-light-off .ab
  .collection-work-print-meta{margin:2mm 0 0!important;font:7.5pt/1.5 Arial,"Noto Sans TC",sans-serif!important;color:#666!important}
  .collection-work-card .work-detail-link{display:none!important}
 }
+
+
+/* Print-only cleanup: show independent-work copy, never interactive links or audio controls. */
+@media print{
+  .collection-work-print-detail{display:block!important;visibility:visible!important}
+  .collection-work-card .work-detail-link,
+  a.work-detail-link,
+  .site-music-toggle,
+  .site-music-toggle *,
+  .music-player,
+  .music-toggle{display:none!important;visibility:hidden!important}
+  a[href]::after{content:none!important;display:none!important}
+}
