@@ -485,7 +485,7 @@ html.ambient-light-off .service-image-trigger::before,html.ambient-light-off .ab
 @media print{
   html,body{width:100%!important;min-width:0!important;background:#fff!important;color:#171717!important;overflow:visible!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
   body{font-family:Arial,"Noto Sans TC",sans-serif!important;font-size:10pt!important}
-  .grain,.topbar,.footer,.collection-return,.collection-pdf-button,.music-player,.music-toggle,.site-watermark-overlay{display:none!important}
+  .grain,.topbar,.footer,.collection-return,.collection-pdf-button,.music-player,.music-toggle{display:none!important}
   .work-detail-page{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
   #collection-detail-root{display:block!important}
   .collection-intro{display:block!important;border-bottom:1px solid #bbb!important;padding:0 0 9mm!important;margin:0 0 8mm!important;break-after:avoid}
