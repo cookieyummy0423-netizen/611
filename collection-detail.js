@@ -159,6 +159,27 @@
         node("span", "collection-stat-number", String(selected.length).padStart(2, "0")),
         node("span", "collection-stat-label", "SELECTED WORKS")
       );
+      const exportButton = node("button", "collection-pdf-button", "↓ DOWNLOAD PROJECT PDF");
+      exportButton.type = "button";
+      exportButton.addEventListener("click", async () => {
+        const originalLabel = exportButton.textContent;
+        exportButton.disabled = true;
+        exportButton.textContent = "PREPARING PDF…";
+        try {
+          const images = Array.from(root.querySelectorAll("img"));
+          images.forEach(img => { img.loading = "eager"; });
+          await Promise.race([
+            Promise.all(images.map(img => img.decode().catch(() => undefined))),
+            new Promise(resolve => setTimeout(resolve, 12000))
+          ]);
+          document.title = collection.title + "｜611";
+          window.print();
+        } finally {
+          exportButton.disabled = false;
+          exportButton.textContent = originalLabel;
+        }
+      });
+      copy.append(exportButton);
       intro.append(copy, stats);
       root.append(intro);
 
