@@ -229,6 +229,23 @@
         );
         info.append(copy);
         if (work.detailPage?.enabled) {
+          const printDetail = node("div", "collection-work-print-detail");
+          const detailTitle = node("h3", "", "作品介紹");
+          printDetail.append(detailTitle);
+          const detailText = work.detailPage.concept || work.description || work.subtitle || "";
+          if (detailText) printDetail.append(node("p", "collection-work-print-concept", detailText));
+          if (Array.isArray(work.detailPage.process) && work.detailPage.process.length) {
+            const processTitle = node("h4", "", "製作過程");
+            printDetail.append(processTitle);
+            const processList = node("ol", "collection-work-print-process");
+            work.detailPage.process.forEach(step => processList.append(node("li", "", step)));
+            printDetail.append(processList);
+          }
+          if (work.detailPage.year || work.detailPage.tools) {
+            const details = [work.detailPage.year, work.detailPage.tools].filter(Boolean).join(" / ");
+            if (details) printDetail.append(node("p", "collection-work-print-meta", details));
+          }
+          info.append(printDetail);
           const link = node("a", "work-detail-link", "VIEW FULL PROJECT ↗");
           link.href = "work.html?" + (work.detailPage.slug ? "slug=" + encodeURIComponent(work.detailPage.slug) : "id=" + encodeURIComponent(work.id));
           info.append(link);
