@@ -526,3 +526,16 @@ html.ambient-light-off .service-image-trigger::before,html.ambient-light-off .ab
   img,video,figure,blockquote{break-inside:avoid}
   a{color:#111!important;text-decoration:none!important}
 }
+
+/* Independent work descriptions are included in project PDFs, not shown as duplicate screen content. */
+.collection-work-print-detail{display:none}
+@media print{
+ .collection-work-print-detail{display:block!important;margin-top:4mm;padding-top:3mm;border-top:1px solid #ccc!important;color:#333!important;break-inside:auto}
+ .collection-work-print-detail h3{margin:0 0 2mm!important;font-size:10pt!important;font-weight:700!important;color:#222!important}
+ .collection-work-print-detail h4{margin:3mm 0 1mm!important;font-size:9pt!important;color:#333!important}
+ .collection-work-print-concept{margin:0!important;white-space:pre-line!important;font-size:9pt!important;line-height:1.75!important;color:#444!important}
+ .collection-work-print-process{margin:1mm 0 0!important;padding-left:5mm!important;font-size:8.5pt!important;line-height:1.65!important;color:#444!important}
+ .collection-work-print-process li{margin:0 0 1.5mm!important}
+ .collection-work-print-meta{margin:2mm 0 0!important;font:7.5pt/1.5 Arial,"Noto Sans TC",sans-serif!important;color:#666!important}
+ .collection-work-card .work-detail-link{display:none!important}
+}
