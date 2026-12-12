@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T16:19:46.845Z",
+  "updatedAt": "2026-12-12T16:46:20.196Z",
   "works": [
     {
       "id": "work-63df9826-c74e-4646-a926-071307fb431b",
@@ -1551,6 +1551,49 @@
         }
       },
       "sortOrder": 35
+    },
+    {
+      "id": "work-29503793-23cf-4318-8178-ad6a8c2579b3",
+      "title": "單人組合頁",
+      "category": "illustration",
+      "typeLabel": "ILLUSTRATION / PERSONAL",
+      "subtitle": "",
+      "mediaKind": "image",
+      "media": "images/1797093922105-20261203_2_1.png",
+      "description": "和網友的圖換",
+      "hidden": false,
+      "watermark": false,
+      "watermarkId": "watermark-2f2d492c-cb41-45d3-94dc-f62aac233d84",
+      "detailPage": {
+        "enabled": false,
+        "slug": "",
+        "concept": "",
+        "tools": "",
+        "year": null,
+        "gallery": [],
+        "process": []
+      },
+      "cardLayout": {
+        "desktop": {
+          "ratio": "16 / 9",
+          "fit": "contain",
+          "x": 50,
+          "y": 50,
+          "titleSize": "global",
+          "descriptionSize": 10,
+          "meta": "below"
+        },
+        "mobile": {
+          "ratio": "global",
+          "fit": "contain",
+          "x": 50,
+          "y": 50,
+          "titleSize": 15,
+          "descriptionSize": 9,
+          "meta": "below"
+        }
+      },
+      "sortOrder": 36
     }
   ],
   "collections": [
