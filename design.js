@@ -15,6 +15,46 @@
   const ambient=d.ambient||{},hex=String(ambient.color||"#8c9cff"),rgb=hex.match(/^#([0-9a-f]{6})$/i);
   const color=rgb?"rgba("+parseInt(rgb[1].slice(0,2),16)+","+parseInt(rgb[1].slice(2,4),16)+","+parseInt(rgb[1].slice(4,6),16)+","+Math.max(0,Math.min(.8,Number(ambient.opacity??.3)))+")":"rgba(140,156,255,.3)";
   set("--ambient-color",color);set("--ambient-spread",Math.max(0,Math.min(180,Number(ambient.spread??70)))+"px");set("--ambient-feather",Math.max(20,Math.min(100,Number(ambient.feather??70)))+"%");root.classList.toggle("ambient-light-off",ambient.enabled===false);
+  const particles=d.clickParticles||{};
+  const particleConfig={
+   enabled:particles.enabled!==false,
+   color:/^#[0-9a-f]{6}$/i.test(particles.color||"")?particles.color:"#ecf4f3",
+   count:Math.max(3,Math.min(40,Number(particles.count)||12)),
+   size:Math.max(2,Math.min(16,Number(particles.size)||4)),
+   spread:Math.max(20,Math.min(180,Number(particles.spread)||72)),
+   duration:Math.max(300,Math.min(1800,Number(particles.duration)||720)),
+   opacity:Math.max(.2,Math.min(1,Number(particles.opacity)||.85))
+  };
+  const particleStyle=document.createElement("style");
+  particleStyle.textContent="@keyframes 611ClickParticle{0%{opacity:var(--particle-opacity);transform:translate3d(0,0,0) scale(.65)}18%{opacity:var(--particle-opacity)}100%{opacity:0;transform:translate3d(var(--particle-x),var(--particle-y),0) scale(.08)}}.611-click-particle{position:fixed;left:0;top:0;z-index:99999;width:var(--particle-size);height:var(--particle-size);margin:0;border-radius:50%;background:var(--particle-color);opacity:0;pointer-events:none;will-change:transform,opacity;box-shadow:0 0 8px var(--particle-color);animation:611ClickParticle var(--particle-duration) cubic-bezier(.16,.72,.25,1) forwards}.611-click-particle.is-spark{border-radius:0;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}";
+  document.head.append(particleStyle);
+  window.__611BurstParticles=(x,y,override={})=>{
+   const c={...particleConfig,...override};
+   if(c.enabled===false)return;
+   const count=Math.max(3,Math.min(40,Number(c.count)||12)),size=Math.max(2,Math.min(16,Number(c.size)||4)),spread=Math.max(20,Math.min(180,Number(c.spread)||72)),duration=Math.max(300,Math.min(1800,Number(c.duration)||720)),opacity=Math.max(.2,Math.min(1,Number(c.opacity)||.85)),color=/^#[0-9a-f]{6}$/i.test(c.color||"")?c.color:particleConfig.color;
+   const fragment=document.createDocumentFragment();
+   for(let i=0;i<count;i++){
+    const dot=document.createElement("i"),angle=(Math.PI*2*i/count)+(Math.random()-.5)*.42,distance=spread*(.45+Math.random()*.65),diameter=size*(.65+Math.random()*.8);
+    dot.className="611-click-particle"+(i%4===0?" is-spark":"");
+    dot.style.left=x+"px";dot.style.top=y+"px";
+    dot.style.setProperty("--particle-x",Math.cos(angle)*distance+"px");
+    dot.style.setProperty("--particle-y",Math.sin(angle)*distance+"px");
+    dot.style.setProperty("--particle-size",diameter+"px");
+    dot.style.setProperty("--particle-duration",duration+"ms");
+    dot.style.setProperty("--particle-color",color);
+    dot.style.setProperty("--particle-opacity",opacity);
+    dot.addEventListener("animationend",()=>dot.remove(),{once:true});
+    fragment.append(dot);
+   }
+   document.body.append(fragment);
+  };
+  if(particleConfig.enabled&&!("ontouchstart" in window&&navigator.maxTouchPoints===0)&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+   document.addEventListener("pointerdown",event=>{
+    if(event.button!==undefined&&event.button!==0)return;
+    if(event.target?.closest?.("input,textarea,select,[contenteditable='true'],[data-no-particles]"))return;
+    window.__611BurstParticles(event.clientX,event.clientY);
+   },{passive:true});
+  }
   set("--site-bg",d.background||"#080808");set("--site-text",d.text||"#f1f0ec");set("--site-accent",d.accent||"#ffffff");
   set("--site-columns",Math.max(1,Math.min(4,Number(desktop.columns??d.columns)||4)));
   set("--site-mobile-columns",Math.max(1,Math.min(2,Number(mobile.columns??d.mobileColumns)||2)));
