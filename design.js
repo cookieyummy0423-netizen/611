@@ -48,13 +48,24 @@
    }
    document.body.append(fragment);
   };
-  if(particleConfig.enabled&&!("ontouchstart" in window&&navigator.maxTouchPoints===0)&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-   document.addEventListener("pointerdown",event=>{
-    if(event.button!==undefined&&event.button!==0)return;
-    if(event.target?.closest?.("input,textarea,select,[contenteditable='true'],[data-no-particles]"))return;
-    window.__611BurstParticles(event.clientX,event.clientY);
-   },{passive:true});
-  }
+  const motionReduced=()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const particleTargetAllowed=event=>!event.target?.closest?.("input,textarea,select,[contenteditable='true'],[data-no-particles]");
+  let lastTrailAt=0,lastTrailX=-999,lastTrailY=-999;
+  document.addEventListener("pointerdown",event=>{
+   if(event.button!==undefined&&event.button!==0)return;
+   if(!particleTargetAllowed(event)||motionReduced())return;
+   window.__611BurstParticles(event.clientX,event.clientY);
+   lastTrailAt=performance.now();lastTrailX=event.clientX;lastTrailY=event.clientY;
+  },{passive:true});
+  document.addEventListener("pointermove",event=>{
+   if(!particleConfig.enabled||motionReduced()||!particleTargetAllowed(event))return;
+   if(event.pointerType!=="mouse"&&event.pointerType!=="touch"&&event.pointerType!=="pen")return;
+   if(event.pointerType==="touch"&&event.buttons===0)return;
+   const now=performance.now(),dx=event.clientX-lastTrailX,dy=event.clientY-lastTrailY;
+   if(now-lastTrailAt<48||dx*dx+dy*dy<100)return;
+   window.__611BurstParticles(event.clientX,event.clientY,{count:4,size:Math.max(2,particleConfig.size*.65),spread:Math.min(34,particleConfig.spread*.48),duration:Math.min(520,particleConfig.duration),opacity:Math.min(.72,particleConfig.opacity)});
+   lastTrailAt=now;lastTrailX=event.clientX;lastTrailY=event.clientY;
+  },{passive:true});
   set("--site-bg",d.background||"#080808");set("--site-text",d.text||"#f1f0ec");set("--site-accent",d.accent||"#ffffff");
   set("--site-columns",Math.max(1,Math.min(4,Number(desktop.columns??d.columns)||4)));
   set("--site-mobile-columns",Math.max(1,Math.min(2,Number(mobile.columns??d.mobileColumns)||2)));
