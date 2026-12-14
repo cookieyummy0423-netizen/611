@@ -67,5 +67,14 @@
     "opacity": 0.21,
     "spread": 86,
     "feather": 70
+  },
+  "clickParticles": {
+    "enabled": true,
+    "color": "#ecf4f3",
+    "count": 12,
+    "size": 4,
+    "spread": 72,
+    "duration": 720,
+    "opacity": 0.85
   }
 }
