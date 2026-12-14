@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T18:07:53.372Z",
+  "updatedAt": "2026-12-14T01:20:26.996Z",
   "works": [
     {
       "id": "work-63df9826-c74e-4646-a926-071307fb431b",
@@ -693,6 +693,49 @@
       "sortOrder": 15
     },
     {
+      "id": "work-29503793-23cf-4318-8178-ad6a8c2579b3",
+      "title": "單人組合頁",
+      "category": "illustration",
+      "typeLabel": "ILLUSTRATION / ARTWORK",
+      "subtitle": "",
+      "mediaKind": "image",
+      "media": "images/1797093922105-20261203_2_1.png",
+      "description": "和網友的圖換",
+      "hidden": false,
+      "watermark": false,
+      "watermarkId": "watermark-2f2d492c-cb41-45d3-94dc-f62aac233d84",
+      "detailPage": {
+        "enabled": false,
+        "slug": "",
+        "concept": "",
+        "tools": "",
+        "year": null,
+        "gallery": [],
+        "process": []
+      },
+      "cardLayout": {
+        "desktop": {
+          "ratio": "16 / 9",
+          "fit": "contain",
+          "x": 50,
+          "y": 50,
+          "titleSize": "global",
+          "descriptionSize": 10,
+          "meta": "below"
+        },
+        "mobile": {
+          "ratio": "global",
+          "fit": "contain",
+          "x": 50,
+          "y": 50,
+          "titleSize": 15,
+          "descriptionSize": 9,
+          "meta": "below"
+        }
+      },
+      "sortOrder": 16
+    },
+    {
       "id": "work-63-68-61-72-61-63-74-65-72-2d-738b-8005",
       "title": "王者",
       "category": "character",
@@ -733,7 +776,7 @@
           "meta": "below"
         }
       },
-      "sortOrder": 16
+      "sortOrder": 17
     },
     {
       "id": "work-63-68-61-72-61-63-74-65-72-2d-6230-58eb",
@@ -776,7 +819,7 @@
           "meta": "below"
         }
       },
-      "sortOrder": 17
+      "sortOrder": 18
     },
     {
       "id": "work-63-68-61-72-61-63-74-65-72-2d-602a-7269",
@@ -819,7 +862,7 @@
           "meta": "below"
         }
       },
-      "sortOrder": 18
+      "sortOrder": 19
     },
     {
       "id": "work-63-68-61-72-61-63-74-65-72-2d-6a5f-5668-4eba",
@@ -862,7 +905,7 @@
           "meta": "below"
         }
       },
-      "sortOrder": 19
+      "sortOrder": 20
     },
     {
       "id": "work-63-68-61-72-61-63-74-65-72-2d-7378-4eba",
@@ -905,7 +948,7 @@
           "meta": "below"
         }
       },
-      "sortOrder": 20
+      "sortOrder": 21
     },
     {
       "id": "work-63-68-61-72-61-63-74-65-72-2d-42-4f-53-53",
@@ -948,7 +991,7 @@
           "meta": "below"
         }
       },
-      "sortOrder": 21
+      "sortOrder": 22
     },
     {
       "id": "work-63-68-61-72-61-63-74-65-72-2d-7fa4-50cf",
@@ -991,7 +1034,7 @@
           "meta": "below"
         }
       },
-      "sortOrder": 22
+      "sortOrder": 23
     },
     {
       "id": "work-73-63-65-6e-65-2d-8d77-627f-8f49-5408-30fb-8d77",
@@ -1034,7 +1077,7 @@
           "meta": "below"
         }
       },
-      "sortOrder": 23
+      "sortOrder": 24
     },
     {
       "id": "work-73-63-65-6e-65-2d-8d77-627f-8f49-5408-30fb-627f",
@@ -1077,7 +1120,7 @@
           "meta": "below"
         }
       },
-      "sortOrder": 24
+      "sortOrder": 25
     },
     {
       "id": "work-73-63-65-6e-65-2d-8d77-627f-8f49-5408-30fb-8f49",
@@ -1120,7 +1163,7 @@
           "meta": "below"
         }
       },
-      "sortOrder": 25
+      "sortOrder": 26
     },
     {
       "id": "work-73-63-65-6e-65-2d-8d77-627f-8f49-5408-30fb-5408",
@@ -1163,7 +1206,7 @@
           "meta": "below"
         }
       },
-      "sortOrder": 26
+      "sortOrder": 27
     },
     {
       "id": "work-6d-6f-74-69-6f-6e-2d-52d5-614b-4f5c-54c1-ff1a-6211-611b-8df3-821e",
@@ -1206,7 +1249,7 @@
           "meta": "below"
         }
       },
-      "sortOrder": 27
+      "sortOrder": 28
     },
     {
       "id": "work-6d-6f-74-69-6f-6e-2d-52d5-614b-4f5c-54c1-ff1a-48-6f-74-20-44-6f-67",
@@ -1249,7 +1292,7 @@
           "meta": "below"
         }
       },
-      "sortOrder": 28
+      "sortOrder": 29
     },
     {
       "id": "work-6d-6f-74-69-6f-6e-2d-52d5-614b-4f5c-54c1-ff1a-963f-79cb-9738",
@@ -1292,7 +1335,7 @@
           "meta": "below"
         }
       },
-      "sortOrder": 29
+      "sortOrder": 30
     },
     {
       "id": "work-6d-6f-74-69-6f-6e-2d-52d5-614b-4f5c-54c1-ff1a-5c0f-7cbe-9748",
@@ -1335,7 +1378,7 @@
           "meta": "below"
         }
       },
-      "sortOrder": 30
+      "sortOrder": 31
     },
     {
       "id": "work-6d-6f-74-69-6f-6e-2d-52d5-614b-4f5c-54c1-ff1a-6d41-6c34-7dda",
@@ -1378,7 +1421,7 @@
           "meta": "below"
         }
       },
-      "sortOrder": 31
+      "sortOrder": 32
     },
     {
       "id": "work-6d-6f-74-69-6f-6e-2d-52d5-614b-4f5c-54c1-ff1a-6ef4-6ef4-7b54",
@@ -1421,7 +1464,7 @@
           "meta": "below"
         }
       },
-      "sortOrder": 32
+      "sortOrder": 33
     },
     {
       "id": "work-6d-6f-74-69-6f-6e-2d-52d5-614b-5f71-50cf-20-30-31",
@@ -1464,7 +1507,7 @@
           "meta": "below"
         }
       },
-      "sortOrder": 33
+      "sortOrder": 34
     },
     {
       "id": "work-6d-6f-74-69-6f-6e-2d-52d5-614b-5f71-50cf-20-30-32",
@@ -1507,7 +1550,7 @@
           "meta": "below"
         }
       },
-      "sortOrder": 34
+      "sortOrder": 35
     },
     {
       "id": "work-6d-6f-74-69-6f-6e-2d-4eba-5f62-306e-591c-ff5c-6839-76ee-9304",
@@ -1546,49 +1589,6 @@
           "x": 50,
           "y": 50,
           "titleSize": "global",
-          "descriptionSize": 9,
-          "meta": "below"
-        }
-      },
-      "sortOrder": 35
-    },
-    {
-      "id": "work-29503793-23cf-4318-8178-ad6a8c2579b3",
-      "title": "單人組合頁",
-      "category": "illustration",
-      "typeLabel": "ILLUSTRATION / ARTWORK",
-      "subtitle": "",
-      "mediaKind": "image",
-      "media": "images/1797093922105-20261203_2_1.png",
-      "description": "和網友的圖換",
-      "hidden": false,
-      "watermark": false,
-      "watermarkId": "watermark-2f2d492c-cb41-45d3-94dc-f62aac233d84",
-      "detailPage": {
-        "enabled": false,
-        "slug": "",
-        "concept": "",
-        "tools": "",
-        "year": null,
-        "gallery": [],
-        "process": []
-      },
-      "cardLayout": {
-        "desktop": {
-          "ratio": "16 / 9",
-          "fit": "contain",
-          "x": 50,
-          "y": 50,
-          "titleSize": "global",
-          "descriptionSize": 10,
-          "meta": "below"
-        },
-        "mobile": {
-          "ratio": "global",
-          "fit": "contain",
-          "x": 50,
-          "y": 50,
-          "titleSize": 15,
           "descriptionSize": 9,
           "meta": "below"
         }
