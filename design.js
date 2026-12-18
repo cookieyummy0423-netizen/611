@@ -26,7 +26,7 @@
    opacity:Math.max(.2,Math.min(1,Number(particles.opacity)||.85))
   };
   const particleStyle=document.createElement("style");
-  particleStyle.textContent="@keyframes 611ClickParticle{0%{opacity:var(--particle-opacity);transform:translate3d(0,0,0) scale(.65)}18%{opacity:var(--particle-opacity)}100%{opacity:0;transform:translate3d(var(--particle-x),var(--particle-y),0) scale(.08)}}.611-click-particle{position:fixed;left:0;top:0;z-index:99999;width:var(--particle-size);height:var(--particle-size);margin:0;border-radius:50%;background:var(--particle-color);opacity:0;pointer-events:none;will-change:transform,opacity;box-shadow:0 0 8px var(--particle-color);animation:611ClickParticle var(--particle-duration) cubic-bezier(.16,.72,.25,1) forwards}.611-click-particle.is-spark{border-radius:0;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}";
+  particleStyle.textContent="@keyframes clickParticle611{0%{opacity:var(--particle-opacity);transform:translate3d(0,0,0) scale(.65)}18%{opacity:var(--particle-opacity)}100%{opacity:0;transform:translate3d(var(--particle-x),var(--particle-y),0) scale(.08)}}.click-particle-611{position:fixed;left:0;top:0;z-index:99999;width:var(--particle-size);height:var(--particle-size);margin:0;border-radius:50%;background:var(--particle-color);opacity:0;pointer-events:none;will-change:transform,opacity;box-shadow:0 0 8px var(--particle-color);animation:clickParticle611 var(--particle-duration) cubic-bezier(.16,.72,.25,1) forwards}.click-particle-611.is-spark{border-radius:0;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}";
   document.head.append(particleStyle);
   window.__611BurstParticles=(x,y,override={})=>{
    const c={...particleConfig,...override};
@@ -35,7 +35,7 @@
    const fragment=document.createDocumentFragment();
    for(let i=0;i<count;i++){
     const dot=document.createElement("i"),angle=(Math.PI*2*i/count)+(Math.random()-.5)*.42,distance=spread*(.45+Math.random()*.65),diameter=size*(.65+Math.random()*.8);
-    dot.className="611-click-particle"+(i%4===0?" is-spark":"");
+    dot.className="click-particle-611"+(i%4===0?" is-spark":"");
     dot.style.left=x+"px";dot.style.top=y+"px";
     dot.style.setProperty("--particle-x",Math.cos(angle)*distance+"px");
     dot.style.setProperty("--particle-y",Math.sin(angle)*distance+"px");
