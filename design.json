@@ -70,9 +70,9 @@
   },
   "clickParticles": {
     "enabled": true,
-    "color": "#37fbe1",
-    "count": 30,
-    "size": 10,
+    "color": "#edf8f6",
+    "count": 25,
+    "size": 8,
     "spread": 90,
     "duration": 700,
     "opacity": 0.75
