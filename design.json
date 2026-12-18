@@ -70,7 +70,7 @@
   },
   "clickParticles": {
     "enabled": true,
-    "color": "#ecf4f3",
+    "color": "#37fbe1",
     "count": 30,
     "size": 10,
     "spread": 90,
