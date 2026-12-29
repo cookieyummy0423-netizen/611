@@ -268,7 +268,7 @@ modal?.querySelectorAll("[data-close-modal]").forEach(button=>button.addEventLis
 document.addEventListener("keydown",event=>{if(event.key==="Escape")closeWorkModal();});
 
 
-/* Random homepage marquee: published, visible image works only. */
+/* Random artwork ribbon: visible published image works, duplicated as two identical groups for a seamless loop. */
 function renderWorkMarquee(allWorks){
   const section=document.querySelector("#work-marquee");
   const track=section?.querySelector(".work-marquee-track");
@@ -277,24 +277,23 @@ function renderWorkMarquee(allWorks){
   for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
   const chosen=pool.slice(0,Math.min(12,pool.length));
   if(!chosen.length){section.hidden=true;return;}
-  const makeItem=(work,duplicate=false)=>{
-    const button=document.createElement("button");
-    button.type="button";button.className="work-marquee-item";
-    button.setAttribute("aria-label","查看作品："+(work.title||"作品"));
-    if(duplicate){button.tabIndex=-1;button.setAttribute("aria-hidden","true");}
-    const img=document.createElement("img");img.src=work.media;img.alt=duplicate?"":(work.title||"");img.loading="lazy";img.decoding="async";
-    const caption=document.createElement("span");caption.textContent=work.title||"UNTITLED";
-    button.append(img,caption);
-    if(!duplicate)button.addEventListener("click",()=>{
-      const card=[...grid.querySelectorAll(".work-card")].find(item=>item.dataset.workId===work.id);
-      if(card)openWorkModal(card);
+  const makeGroup=(duplicate=false)=>{
+    const group=document.createElement("div");group.className="work-marquee-group";
+    chosen.forEach(work=>{
+      const button=document.createElement("button");button.type="button";button.className="work-marquee-item";
+      button.setAttribute("aria-label","查看作品："+(work.title||"作品"));
+      if(duplicate){button.tabIndex=-1;button.setAttribute("aria-hidden","true");}
+      const img=document.createElement("img");img.src=work.media;img.alt="";img.loading="eager";img.decoding="async";
+      button.appendChild(img);
+      if(!duplicate)button.addEventListener("click",()=>{
+        const card=[...grid.querySelectorAll(".work-card")].find(item=>item.dataset.workId===work.id);
+        if(card)openWorkModal(card);
+      });
+      group.appendChild(button);
     });
-    return button;
+    return group;
   };
-  const first=document.createDocumentFragment(),second=document.createDocumentFragment();
-  chosen.forEach(work=>first.appendChild(makeItem(work)));
-  chosen.forEach(work=>second.appendChild(makeItem(work,true)));
-  track.replaceChildren(first,second);
+  track.replaceChildren(makeGroup(),makeGroup(true));
 }
 
 /* Official portfolio content: load the published GitHub manifest. */
