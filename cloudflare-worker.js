@@ -328,7 +328,7 @@ $("#reload").type="button";$("#reload").textContent="重新載入作品資料";$
   const method=String(options.method||"GET").toUpperCase();
   const key=method==="PUT"?keyFor(document.activeElement):null;
   if(key)setState(key,"saving","儲存中…");
-  try{const result=await apiBase(path,options);if(key)setState(key,"saved","已儲存");return result}
+  try{const result=await apiBase(path,options);if(key)setState(key,"saved","已儲存");if(path==="/api/works"){setState("works","saved","已儲存");setState("collections","saved","已發布")}return result}
   catch(error){if(key)setState(key,"failed","儲存失敗");throw error}
  };
  document.querySelector("#collection-save")?.addEventListener("click",()=>setState("collections","draft","草稿已暫存"));
