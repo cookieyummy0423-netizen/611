@@ -267,6 +267,36 @@ grid?.addEventListener("click",event=>{
 modal?.querySelectorAll("[data-close-modal]").forEach(button=>button.addEventListener("click",closeWorkModal));
 document.addEventListener("keydown",event=>{if(event.key==="Escape")closeWorkModal();});
 
+
+/* Random homepage marquee: published, visible image works only. */
+function renderWorkMarquee(allWorks){
+  const section=document.querySelector("#work-marquee");
+  const track=section?.querySelector(".work-marquee-track");
+  if(!section||!track||!Array.isArray(allWorks))return;
+  const pool=allWorks.filter(work=>work.hidden!==true&&work.mediaKind==="image"&&typeof work.media==="string"&&work.media.trim());
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+  const chosen=pool.slice(0,Math.min(12,pool.length));
+  if(!chosen.length){section.hidden=true;return;}
+  const makeItem=(work,duplicate=false)=>{
+    const button=document.createElement("button");
+    button.type="button";button.className="work-marquee-item";
+    button.setAttribute("aria-label","查看作品："+(work.title||"作品"));
+    if(duplicate){button.tabIndex=-1;button.setAttribute("aria-hidden","true");}
+    const img=document.createElement("img");img.src=work.media;img.alt=duplicate?"":(work.title||"");img.loading="lazy";img.decoding="async";
+    const caption=document.createElement("span");caption.textContent=work.title||"UNTITLED";
+    button.append(img,caption);
+    if(!duplicate)button.addEventListener("click",()=>{
+      const card=[...grid.querySelectorAll(".work-card")].find(item=>item.dataset.workId===work.id);
+      if(card)openWorkModal(card);
+    });
+    return button;
+  };
+  const first=document.createDocumentFragment(),second=document.createDocumentFragment();
+  chosen.forEach(work=>first.appendChild(makeItem(work)));
+  chosen.forEach(work=>second.appendChild(makeItem(work,true)));
+  track.replaceChildren(first,second);
+}
+
 /* Official portfolio content: load the published GitHub manifest. */
 if(grid){
   fetch("works.json",{cache:"no-cache"})
@@ -274,6 +304,7 @@ if(grid){
     .then(data=>{
       if(!Array.isArray(data.works))return;
       publishedWatermarks=Array.isArray(data.watermarks)?data.watermarks:[];
+      renderWorkMarquee(data.works);
       grid.replaceChildren();
       data.works.filter(work=>work.hidden!==true).forEach((work,index)=>{const card=makeLocalCard(work);if(index===0){const firstImage=card.querySelector(".work-image img");if(firstImage){firstImage.loading="eager";firstImage.fetchPriority="high";}}grid.appendChild(card);});
       saveOrder();
