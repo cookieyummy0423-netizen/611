@@ -553,17 +553,14 @@ html.ambient-light-off .service-image-trigger::before,html.ambient-light-off .ab
   a[href]::after{content:none!important;display:none!important}
 }
 
-/* Homepage work marquee — samples published image works only. */
-.work-marquee{padding:22px 0 26px;background:#080808;border-top:1px solid #303030;border-bottom:1px solid #303030;overflow:hidden}
-.work-marquee-heading{display:flex;justify-content:space-between;gap:16px;padding:0 4vw 14px;color:#888;font-size:10px;letter-spacing:.12em}
-.work-marquee-window{overflow:hidden;width:100%;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.work-marquee-track{display:flex;width:max-content;gap:12px;animation:work-marquee-scroll 72s linear infinite;will-change:transform}
-.work-marquee:hover .work-marquee-track,.work-marquee:focus-within .work-marquee-track{animation-play-state:paused}
-.work-marquee-item{display:flex;flex:0 0 176px;width:176px;flex-direction:column;gap:7px;padding:0;border:0;background:transparent;color:#eee;text-align:left;cursor:pointer}
-.work-marquee-item img{display:block;width:100%;height:112px;object-fit:contain;background:#111;border:1px solid #282828}
-.work-marquee-item span{overflow:hidden;color:#aaa;font:10px/1.4 "DM Mono",monospace;letter-spacing:.04em;text-overflow:ellipsis;white-space:nowrap}
-.work-marquee-item:hover img,.work-marquee-item:focus-visible img{border-color:#aaa}
-.work-marquee-item:focus-visible{outline:1px solid #eee;outline-offset:4px}
+/* Homepage artwork ribbon — integrated as a translucent background inside the statement. */
+.statement .work-marquee-bg{position:absolute;z-index:0;left:0;right:0;top:52%;transform:translateY(-50%);overflow:hidden;opacity:.19;mix-blend-mode:multiply;pointer-events:none}
+.statement>.eyebrow,.statement>h2,.statement>.statement-foot,.statement>.statement-mark{position:relative;z-index:1}
+.work-marquee-window{overflow:hidden;width:100%;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.work-marquee-track{display:flex;width:max-content;gap:0;animation:work-marquee-scroll 64s linear infinite;will-change:transform}
+.work-marquee-group{display:flex;flex:0 0 auto;align-items:center;gap:clamp(14px,2vw,30px);padding-right:clamp(14px,2vw,30px)}
+.work-marquee-item{display:block;flex:0 0 clamp(250px,27vw,430px);width:clamp(250px,27vw,430px);height:clamp(170px,19vw,290px);padding:0;border:0;background:transparent;cursor:pointer;pointer-events:auto}
+.work-marquee-item img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
 @keyframes work-marquee-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media(max-width:700px){.work-marquee{padding:18px 0 20px}.work-marquee-item{flex-basis:142px;width:142px}.work-marquee-item img{height:94px}.work-marquee-track{gap:9px}}
-@media(prefers-reduced-motion:reduce){.work-marquee-track{animation:none!important;transform:none!important}.work-marquee-window{overflow-x:auto;mask-image:none;-webkit-mask-image:none}}
+@media(max-width:700px){.statement .work-marquee-bg{top:53%;opacity:.15}.work-marquee-track{animation-duration:48s}.work-marquee-item{flex-basis:230px;width:230px;height:165px}}
+@media(prefers-reduced-motion:reduce){.work-marquee-track{animation:none!important;transform:none!important}}
