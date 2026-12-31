@@ -553,15 +553,15 @@ html.ambient-light-off .service-image-trigger::before,html.ambient-light-off .ab
   a[href]::after{content:none!important;display:none!important}
 }
 
-/* Multi-row artwork wall — small, orderly image tiles moving continuously behind the statement. */
-.statement .work-marquee-bg{position:absolute;z-index:0;left:0;right:0;top:50%;transform:translateY(-50%);overflow:hidden;opacity:.16;mix-blend-mode:multiply;pointer-events:none}
+/* Full-bleed artwork collage — five dense image lanes fill the statement background. */
+.statement .work-marquee-bg{position:absolute;z-index:0;inset:0;overflow:hidden;opacity:.19;mix-blend-mode:multiply;pointer-events:none}
 .statement>.eyebrow,.statement>h2,.statement>.statement-foot,.statement>.statement-mark{position:relative;z-index:1}
-.work-marquee-bg{display:flex;flex-direction:column;gap:clamp(7px,1vw,14px);width:100%}
-.work-marquee-lane{overflow:hidden;width:100%;height:clamp(58px,7.5vw,108px);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.work-marquee-track{display:flex;width:max-content;gap:0;animation:work-marquee-scroll 90s linear infinite;will-change:transform}
-.work-marquee-group{display:flex;flex:0 0 auto;align-items:center;gap:clamp(8px,1vw,15px);padding-right:clamp(8px,1vw,15px)}
-.work-marquee-item{display:block;flex:0 0 clamp(92px,10vw,156px);width:clamp(92px,10vw,156px);height:clamp(58px,7.5vw,108px);overflow:hidden;background:transparent}
-.work-marquee-item img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.9);mix-blend-mode:multiply}
+.work-marquee-stack{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:stretch;gap:5px;width:100%;height:100%;overflow:hidden}
+.work-marquee-lane{flex:1 1 0;min-height:0;overflow:hidden;width:100%;mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent)}
+.work-marquee-track{display:flex;flex:0 0 auto;width:max-content;height:100%;gap:0;animation:work-marquee-scroll 180s linear infinite;will-change:transform}
+.work-marquee-group{display:flex;flex:0 0 auto;align-items:stretch;gap:7px;padding-right:7px;height:100%}
+.work-marquee-item{display:block;flex:0 0 clamp(110px,12vw,180px);width:clamp(110px,12vw,180px);height:100%;overflow:hidden;background:#aaa}
+.work-marquee-item img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.95);mix-blend-mode:multiply}
 @keyframes work-marquee-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media(max-width:700px){.statement .work-marquee-bg{opacity:.13;top:50%}.work-marquee-bg{gap:7px}.work-marquee-lane{height:58px}.work-marquee-group{gap:8px;padding-right:8px}.work-marquee-item{flex-basis:92px;width:92px;height:58px}}
+@media(max-width:700px){.statement .work-marquee-bg{opacity:.16}.work-marquee-stack{gap:4px}.work-marquee-group{gap:4px;padding-right:4px}.work-marquee-item{flex-basis:110px;width:110px}}
 @media(prefers-reduced-motion:reduce){.work-marquee-track{animation:none!important;transform:none!important}}
