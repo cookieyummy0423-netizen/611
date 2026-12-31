@@ -323,6 +323,12 @@ $("#reload").type="button";$("#reload").textContent="重新載入作品資料";$
   heading.textContent="儲存狀態 / SAVE STATUS · "+summary;
  };
  const setState=(key,state,label)=>{if(!states[key])return;states[key]={state,label};nodes[key].item.dataset.state=state;nodes[key].value.textContent=label;refreshSummary()};
+ const hasPendingChanges=()=>Object.values(states).some(item=>["dirty","draft","saving","failed"].includes(item.state));
+ window.addEventListener("beforeunload",event=>{
+  if(!hasPendingChanges())return;
+  event.preventDefault();
+  event.returnValue="";
+ });
  const keyFor=el=>{
   if(!el)return null;
   if(el.id==="motion-save"||el.closest("#motion-panel"))return "motion";
