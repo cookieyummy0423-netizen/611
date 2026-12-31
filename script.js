@@ -268,17 +268,20 @@ modal?.querySelectorAll("[data-close-modal]").forEach(button=>button.addEventLis
 document.addEventListener("keydown",event=>{if(event.key==="Escape")closeWorkModal();});
 
 
-/* Random multi-row artwork wall. Each lane duplicates its own sequence for a seamless continuous loop. */
+/* Full-bleed artwork collage. Each lane loops independently at a constant pixel speed. */
 function renderWorkMarquee(allWorks){
   const section=document.querySelector("#work-marquee");
-  const trackRoot=section?.querySelector(".work-marquee-track");
-  if(!section||!trackRoot||!Array.isArray(allWorks))return;
+  const stackRoot=section?.querySelector(".work-marquee-stack")||section?.querySelector(".work-marquee-track");
+  if(!section||!stackRoot||!Array.isArray(allWorks))return;
   const pool=allWorks.filter(work=>work.hidden!==true&&work.mediaKind==="image"&&typeof work.media==="string"&&work.media.trim());
   if(!pool.length){section.hidden=true;return;}
   section.hidden=false;
-  const lanes=3;
-  const targetCount=Math.max(pool.length,Math.ceil((window.innerWidth+520)/155));
-  const randomPool=()=>{
+  stackRoot.className="work-marquee-stack";
+  const lanes=5;
+  const tileWidth=Math.max(110,Math.min(180,window.innerWidth*.12));
+  const tileStep=tileWidth+7;
+  const targetCount=Math.max(pool.length,Math.ceil((window.innerWidth+tileWidth*2)/tileStep));
+  const shuffled=()=>{
     const items=pool.slice();
     for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}
     while(items.length<targetCount)items.push(pool[Math.floor(Math.random()*pool.length)]);
@@ -288,7 +291,7 @@ function renderWorkMarquee(allWorks){
     const group=document.createElement("div");group.className="work-marquee-group";
     items.forEach(work=>{
       const tile=document.createElement("span");tile.className="work-marquee-item";
-      if(duplicate){tile.setAttribute("aria-hidden","true");}
+      if(duplicate)tile.setAttribute("aria-hidden","true");
       const img=document.createElement("img");img.src=work.media;img.alt="";img.loading="eager";img.decoding="async";
       tile.appendChild(img);group.appendChild(tile);
     });
@@ -298,13 +301,18 @@ function renderWorkMarquee(allWorks){
   for(let lane=0;lane<lanes;lane++){
     const row=document.createElement("div");row.className="work-marquee-lane";
     const track=document.createElement("div");track.className="work-marquee-track";
-    const items=randomPool();
+    const items=shuffled();
     track.append(makeGroup(items),makeGroup(items,true));
-    track.style.animationDuration=(lane===0?86:lane===1?103:94)+"s";
-    if(lane===1)track.style.animationDirection="reverse";
     row.appendChild(track);fragment.appendChild(row);
   }
-  trackRoot.replaceChildren(fragment);
+  stackRoot.replaceChildren(fragment);
+  stackRoot.querySelectorAll(".work-marquee-track").forEach((track,index)=>{
+    const group=track.querySelector(".work-marquee-group");
+    const distance=group?.getBoundingClientRect().width||window.innerWidth*2;
+    const pixelsPerSecond=[11,9.5,10.5,9,10][index]||10;
+    track.style.animationDuration=Math.max(90,distance/pixelsPerSecond)+"s";
+    if(index%2===1)track.style.animationDirection="reverse";
+  });
 }
 
 /* Official portfolio content: load the published GitHub manifest. */
