@@ -354,6 +354,9 @@ $("#reload").type="button";$("#reload").textContent="重新載入作品資料";$
   }catch(error){if(key)setState(key,"failed","儲存失敗");throw error}
  };
  document.querySelector("#collection-save")?.addEventListener("click",()=>setState("collections","draft","草稿已暫存"));
+ document.querySelector("#collection-delete")?.addEventListener("click",()=>setState("collections","draft","刪除待發布"));
+ document.querySelector("#delete")?.addEventListener("click",()=>setState("works","draft","刪除待發布"));
+ document.querySelector("#list")?.addEventListener("drop",()=>setState("works","draft","排序待發布"));
  document.querySelector("#save")?.addEventListener("click",()=>setState("works","draft","草稿已更新"));
  document.querySelectorAll(".admin-nav-group").forEach(group=>group.addEventListener("click",e=>{if(e.target.closest(".admin-nav-menu button"))queueMicrotask(()=>{group.open=false})}));
  refreshSummary();
