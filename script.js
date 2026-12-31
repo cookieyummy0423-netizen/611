@@ -280,19 +280,23 @@ function renderWorkMarquee(allWorks){
   const lanes=5;
   const tileWidth=Math.max(110,Math.min(180,window.innerWidth*.12));
   const tileStep=tileWidth+7;
-  const targetCount=Math.max(pool.length,Math.ceil((window.innerWidth+tileWidth*2)/tileStep));
+  // Keep each lane just long enough to cover the viewport; the full pool remains eligible.
+  // This avoids rendering every portfolio image five times on initial page load.
+  const targetCount=Math.min(10,Math.max(8,Math.ceil((window.innerWidth+tileWidth*2)/tileStep)));
   const shuffled=()=>{
     const items=pool.slice();
     for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}
-    while(items.length<targetCount)items.push(pool[Math.floor(Math.random()*pool.length)]);
-    return items;
+    const selected=items.slice(0,targetCount);
+    while(selected.length<targetCount)selected.push(pool[Math.floor(Math.random()*pool.length)]);
+    return selected;
   };
   const makeGroup=(items,duplicate=false)=>{
     const group=document.createElement("div");group.className="work-marquee-group";
     items.forEach(work=>{
       const tile=document.createElement("span");tile.className="work-marquee-item";
       if(duplicate)tile.setAttribute("aria-hidden","true");
-      const img=document.createElement("img");img.src=work.media;img.alt="";img.loading="eager";img.decoding="async";
+      const img=document.createElement("img");img.src=work.media;img.alt="";
+      img.loading="lazy";img.decoding="async";img.fetchPriority="low";
       tile.appendChild(img);group.appendChild(tile);
     });
     return group;
