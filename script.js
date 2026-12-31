@@ -268,32 +268,43 @@ modal?.querySelectorAll("[data-close-modal]").forEach(button=>button.addEventLis
 document.addEventListener("keydown",event=>{if(event.key==="Escape")closeWorkModal();});
 
 
-/* Random artwork ribbon: visible published image works, duplicated as two identical groups for a seamless loop. */
+/* Random multi-row artwork wall. Each lane duplicates its own sequence for a seamless continuous loop. */
 function renderWorkMarquee(allWorks){
   const section=document.querySelector("#work-marquee");
-  const track=section?.querySelector(".work-marquee-track");
-  if(!section||!track||!Array.isArray(allWorks))return;
+  const trackRoot=section?.querySelector(".work-marquee-track");
+  if(!section||!trackRoot||!Array.isArray(allWorks))return;
   const pool=allWorks.filter(work=>work.hidden!==true&&work.mediaKind==="image"&&typeof work.media==="string"&&work.media.trim());
-  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
-  const chosen=pool.slice(0,Math.min(12,pool.length));
-  if(!chosen.length){section.hidden=true;return;}
-  const makeGroup=(duplicate=false)=>{
+  if(!pool.length){section.hidden=true;return;}
+  section.hidden=false;
+  const lanes=3;
+  const targetCount=Math.max(pool.length,Math.ceil((window.innerWidth+520)/155));
+  const randomPool=()=>{
+    const items=pool.slice();
+    for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}
+    while(items.length<targetCount)items.push(pool[Math.floor(Math.random()*pool.length)]);
+    return items;
+  };
+  const makeGroup=(items,duplicate=false)=>{
     const group=document.createElement("div");group.className="work-marquee-group";
-    chosen.forEach(work=>{
-      const button=document.createElement("button");button.type="button";button.className="work-marquee-item";
-      button.setAttribute("aria-label","查看作品："+(work.title||"作品"));
-      if(duplicate){button.tabIndex=-1;button.setAttribute("aria-hidden","true");}
+    items.forEach(work=>{
+      const tile=document.createElement("span");tile.className="work-marquee-item";
+      if(duplicate){tile.setAttribute("aria-hidden","true");}
       const img=document.createElement("img");img.src=work.media;img.alt="";img.loading="eager";img.decoding="async";
-      button.appendChild(img);
-      if(!duplicate)button.addEventListener("click",()=>{
-        const card=[...grid.querySelectorAll(".work-card")].find(item=>item.dataset.workId===work.id);
-        if(card)openWorkModal(card);
-      });
-      group.appendChild(button);
+      tile.appendChild(img);group.appendChild(tile);
     });
     return group;
   };
-  track.replaceChildren(makeGroup(),makeGroup(true));
+  const fragment=document.createDocumentFragment();
+  for(let lane=0;lane<lanes;lane++){
+    const row=document.createElement("div");row.className="work-marquee-lane";
+    const track=document.createElement("div");track.className="work-marquee-track";
+    const items=randomPool();
+    track.append(makeGroup(items),makeGroup(items,true));
+    track.style.animationDuration=(lane===0?86:lane===1?103:94)+"s";
+    if(lane===1)track.style.animationDirection="reverse";
+    row.appendChild(track);fragment.appendChild(row);
+  }
+  trackRoot.replaceChildren(fragment);
 }
 
 /* Official portfolio content: load the published GitHub manifest. */
